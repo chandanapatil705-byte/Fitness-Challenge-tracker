@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Class Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+        
+        <aside class="sidebar">
+            <div class="profile-avatars">
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar" alt="User">
+                <div class="avatar dark">AB</div>
+                <div class="avatar add"><i class="fas fa-plus"></i></div>
+            </div>
+            <div class="nav-icons">
+                <div class="nav-item active" onclick="setActiveNav(this)"><i class="fas fa-home"></i></div>
+                <div class="nav-item" onclick="setActiveNav(this)"><i class="far fa-calendar-alt"></i></div>
+                <div class="nav-item" onclick="setActiveNav(this)"><i class="far fa-envelope"></i></div>
+                <div class="nav-item" onclick="setActiveNav(this)"><i class="far fa-check-square"></i></div>
+                <div class="nav-item" style="margin-top: 50px;" onclick="setActiveNav(this)"><i class="fas fa-cog"></i></div>
+                <div class="nav-item" onclick="setActiveNav(this)"><i class="fas fa-sign-out-alt"></i></div>
+            </div>
+        </aside>
+
+        <div class="middle-col">
+            <div class="dark-card">
+                <h3>Today Workout</h3>
+                <ul class="workout-list">
+                    <li>
+                        <div><span class="num-circle">1</span> Abs Moves</div>
+                        <span class="time">08:00</span>
+                    </li>
+                    <li>
+                        <div><span class="num-circle">2</span> Pilates</div>
+                        <span class="time">08:45</span>
+                    </li>
+                    <li>
+                        <div><span class="num-circle">3</span> Oba Fitness</div>
+                        <span class="time">09:30</span>
+                    </li>
+                    <li>
+                        <div><span class="num-circle">4</span> BBQ</div>
+                        <span class="time">10:00</span>
+                    </li>
+                </ul>
+            </div>
+
+            <h4 class="section-title">Personal Trainer</h4>
+            <div class="trainer-list">
+                <div class="trainer-item" onclick="toggleDropdown(this)">
+                    <div class="trainer-info">
+                        <img src="https://i.pravatar.cc/150?img=32" class="avatar" style="width: 30px; height: 30px;" alt="Trainer">
+                        <span>Abs Moves</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="trainer-item" onclick="toggleDropdown(this)">
+                    <div class="trainer-info">
+                        <img src="https://i.pravatar.cc/150?img=44" class="avatar" style="width: 30px; height: 30px;" alt="Trainer">
+                        <span>Hanna Amanda</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="trainer-item" onclick="toggleDropdown(this)">
+                    <div class="trainer-info">
+                        <img src="https://i.pravatar.cc/150?img=12" class="avatar" style="width: 30px; height: 30px;" alt="Trainer">
+                        <span>Amanda Herman</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <h4 class="section-title" style="margin-top: 30px;">Community</h4>
+            <div class="trainer-list">
+                <div class="trainer-item" onclick="toggleDropdown(this)">
+                    <div class="trainer-info">
+                        <span style="background: #e0e7ff; color: #4f46e5; padding: 5px 10px; border-radius: 5px; font-size: 10px;">CC</span>
+                        <span>Lazy Guys Commu...</span>
+                    </div>
+                    <i class="fas fa-heart" style="color: #ff4757;"></i>
+                </div>
+                <div class="trainer-item" onclick="toggleDropdown(this)">
+                    <div class="trainer-info">
+                        <span style="background: #e0e7ff; color: #4f46e5; padding: 5px 10px; border-radius: 5px; font-size: 10px;">OF</span>
+                        <span>Oba Fitness Lovers</span>
+                    </div>
+                    <i class="far fa-heart"></i>
+                </div>
+            </div>
+        </div>
+
+        <main class="right-col">
+            <div class="chart-header">
+                <h2>Workout Stats</h2>
+                <span style="color: var(--text-muted); font-size: 14px;">Weekly <i class="fas fa-chevron-down"></i></span>
+            </div>
+
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Your Activity</p>
+            
+            <div class="chart-container">
+                <div class="bar" style="height: 40%;" onclick="activateBar(this)"></div>
+                <div class="bar" style="height: 60%;" onclick="activateBar(this)"></div>
+                <div class="bar" style="height: 30%;" onclick="activateBar(this)"></div>
+                <div class="bar" style="height: 50%;" onclick="activateBar(this)"></div>
+                <div class="bar" style="height: 80%;" onclick="activateBar(this)"></div>
+                <div class="bar active" style="height: 90%;" onclick="activateBar(this)">
+                    <div class="tooltip">🔥 5,230 kcal</div>
+                </div>
+                <div class="bar" style="height: 40%;" onclick="activateBar(this)"></div>
+            </div>
+            <div class="day-labels">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+
+            <h2 style="font-size: 16px; margin-bottom: 15px;">Your Class List</h2>
+            <div class="cards-grid">
+                <div class="class-card" onclick="alert('Advance Flow Yoga clicked!')">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Yoga" class="card-img">
+                    <div class="card-content">
+                        <h4>Advance Flow Yoga</h4>
+                        <p>Advanced Flow Yoga is the best to powered up. Deep in the flow magic...</p>
+                    </div>
+                </div>
+                <div class="class-card" onclick="alert('Aqua Fit Class clicked!')">
+                    <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Aqua" class="card-img">
+                    <div class="card-content">
+                        <h4>Aqua Fit Class</h4>
+                        <p>Challenge your whole body where you work out in a pool. The water will...</p>
+                    </div>
+                </div>
+                <div class="class-card" onclick="alert('Aerial Flow Yoga clicked!')">
+                    <img src="https://www.yogabasics.com/yogabasics2025/wp-content/uploads/2009/03/Aerial-Yoga.jpeg" alt="Aerial" class="card-img">
+                    <div class="card-content">
+                        <h4>Aerial Flow Yoga</h4>
+                        <p>Elevate your practice with Aerial Yoga. This entire class takes place off the...</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="font-size: 16px; margin-bottom: 15px;">Popular Trainer</h2>
+            <div class="trainer-cards">
+                <div class="trainer-profile-card">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Trainer">
+                    <h4 style="font-size: 14px;">Romy Baginda</h4>
+                    <p style="font-size: 10px; color: var(--text-muted);">Gym Trainer • 4.8 Rating</p>
+                    <a href="#" class="btn-profile btn-primary" onclick="alert('Opening Profile...')">See Profile</a>
+                </div>
+                <div class="trainer-profile-card">
+                    <img src="https://i.pravatar.cc/150?img=33" alt="Trainer">
+                    <h4 style="font-size: 14px;">Baginda Radja</h4>
+                    <p style="font-size: 10px; color: var(--text-muted);">Yoga Master • 4.9 Rating</p>
+                    <a href="#" class="btn-profile btn-outline" onclick="alert('Opening Profile...')">See Profile</a>
+                </div>
+                <div class="trainer-profile-card">
+                    <img src="https://i.pravatar.cc/150?img=47" alt="Trainer">
+                    <h4 style="font-size: 14px;">Amanda Herman</h4>
+                    <p style="font-size: 10px; color: var(--text-muted);">HIIT Trainer • 4.7 Rating</p>
+                    <a href="#" class="btn-profile btn-outline" onclick="alert('Opening Profile...')">See Profile</a>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
